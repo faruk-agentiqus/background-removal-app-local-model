@@ -1,0 +1,9 @@
+torch
+torchvision
+pillow
+kornia
+transformers<5.0
+timm
+fastapi
+uvicorn
+python-multipart

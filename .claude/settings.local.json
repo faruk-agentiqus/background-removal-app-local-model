@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m venv:*)",
+      "Bash(source:*)",
+      "Bash(pip install:*)",
+      "Bash(python remove_bg.py:*)",
+      "Bash(/Users/farukdelic/LocalDev/projects/bg-removal/venv/bin/python:*)",
+      "Bash(node --version:*)",
+      "Bash(npm --version:*)",
+      "Bash(/Users/farukdelic/LocalDev/projects/bg-removal/venv/bin/pip list:*)",
+      "Bash(curl:*)",
+      "Bash(kill:*)",
+      "Bash(pkill:*)",
+      "Bash(npm create:*)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run build:*)",
+      "Bash(uvicorn:*)",
+      "Bash(npm run dev:*)"
+    ]
+  }
+}
