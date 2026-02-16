@@ -1,14 +1,21 @@
-export interface RemoveBackgroundResult {
+export interface ProcessResult {
   original: string;
   processed: string;
   original_name: string;
 }
 
-export async function removeBackground(file: File): Promise<RemoveBackgroundResult> {
+export type Tool = "remove-bg" | "upscale";
+
+const ENDPOINTS: Record<Tool, string> = {
+  "remove-bg": "/api/remove-background",
+  "upscale": "/api/upscale",
+};
+
+export async function processImage(file: File, tool: Tool): Promise<ProcessResult> {
   const formData = new FormData();
   formData.append("file", file);
 
-  const response = await fetch("/api/remove-background", {
+  const response = await fetch(ENDPOINTS[tool], {
     method: "POST",
     body: formData,
   });

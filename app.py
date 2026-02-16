@@ -1,4 +1,4 @@
-"""FastAPI backend for background removal using RMBG-2.0."""
+"""FastAPI backend for background removal and image upscaling."""
 
 import asyncio
 import time
@@ -13,6 +13,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from remove_bg import load_model, remove_background
+from upscale import load_upscale_model, upscale_image
 
 INPUT_DIR = Path("input")
 OUTPUT_DIR = Path("output")
@@ -28,7 +29,11 @@ async def lifespan(app: FastAPI):
     print("Loading RMBG-2.0 model...")
     ml_models["model"] = load_model(device)
     ml_models["device"] = device
-    print("Model loaded and ready.")
+    print("RMBG-2.0 loaded.")
+    print("Loading Real-ESRGAN model...")
+    ml_models["upscale"] = load_upscale_model(device)
+    print("Real-ESRGAN loaded.")
+    print("All models ready.")
     yield
     ml_models.clear()
     torch.mps.empty_cache()
@@ -71,6 +76,39 @@ async def api_remove_background(file: UploadFile = File(...)):
 
     result_image = await asyncio.to_thread(
         remove_background, ml_models["model"], str(input_path), ml_models["device"]
+    )
+
+    output_path = OUTPUT_DIR / output_filename
+    result_image.save(str(output_path))
+
+    return JSONResponse(
+        {
+            "original": f"/files/input/{input_filename}",
+            "processed": f"/files/output/{output_filename}",
+            "original_name": file.filename,
+        }
+    )
+
+
+@app.post("/api/upscale")
+async def api_upscale(file: UploadFile = File(...)):
+    if file.content_type not in ALLOWED_TYPES:
+        raise HTTPException(status_code=400, detail="Only JPEG, PNG, and WebP images are supported")
+
+    contents = await file.read()
+    if len(contents) > MAX_FILE_SIZE:
+        raise HTTPException(status_code=413, detail="File too large (max 20MB)")
+
+    ext = Path(file.filename).suffix or ".png"
+    file_id = f"{int(time.time())}_{uuid.uuid4().hex[:8]}"
+    input_filename = f"{file_id}{ext}"
+    output_filename = f"{file_id}_upscaled.png"
+
+    input_path = INPUT_DIR / input_filename
+    input_path.write_bytes(contents)
+
+    result_image = await asyncio.to_thread(
+        upscale_image, ml_models["upscale"], str(input_path)
     )
 
     output_path = OUTPUT_DIR / output_filename

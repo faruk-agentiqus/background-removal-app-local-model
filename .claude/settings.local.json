@@ -17,7 +17,11 @@
       "Bash(npx tsc:*)",
       "Bash(npm run build:*)",
       "Bash(uvicorn:*)",
-      "Bash(npm run dev:*)"
+      "Bash(npm run dev:*)",
+      "WebSearch",
+      "Bash(python:*)",
+      "Bash(pip uninstall:*)",
+      "WebFetch(domain:raw.githubusercontent.com)"
     ]
   }
 }

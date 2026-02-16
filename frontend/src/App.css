@@ -48,6 +48,58 @@ h1 {
   margin-top: 0.5rem;
 }
 
+/* Selected state */
+.selected {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.selected-preview {
+  max-width: 350px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #333;
+}
+
+.selected-preview img {
+  width: 100%;
+  display: block;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.action-btn {
+  padding: 0.65rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  color: #fff;
+}
+
+.action-btn-bg {
+  background: #4a90d9;
+}
+
+.action-btn-bg:hover {
+  background: #357abd;
+}
+
+.action-btn-upscale {
+  background: #6c5ce7;
+}
+
+.action-btn-upscale:hover {
+  background: #5a4bd1;
+}
+
 /* Processing state */
 .processing {
   display: flex;

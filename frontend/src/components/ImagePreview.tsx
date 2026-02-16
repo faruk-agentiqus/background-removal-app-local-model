@@ -2,10 +2,16 @@ interface ImagePreviewProps {
   originalUrl: string;
   processedUrl: string;
   originalName: string;
+  showCheckerboard?: boolean;
 }
 
-export default function ImagePreview({ originalUrl, processedUrl, originalName }: ImagePreviewProps) {
-  const downloadName = originalName.replace(/\.[^.]+$/, "") + "_no_bg.png";
+export default function ImagePreview({
+  originalUrl,
+  processedUrl,
+  originalName,
+  showCheckerboard = false,
+}: ImagePreviewProps) {
+  const downloadName = originalName.replace(/\.[^.]+$/, "") + "_processed.png";
 
   return (
     <div className="preview-container">
@@ -16,8 +22,8 @@ export default function ImagePreview({ originalUrl, processedUrl, originalName }
         </div>
       </div>
       <div className="preview-panel">
-        <h3>Background Removed</h3>
-        <div className="preview-image-wrapper checkerboard">
+        <h3>Result</h3>
+        <div className={`preview-image-wrapper ${showCheckerboard ? "checkerboard" : ""}`}>
           <img src={processedUrl} alt="Processed" />
         </div>
         <a className="download-btn" href={processedUrl} download={downloadName}>
